@@ -191,8 +191,8 @@ already replaced on `main` was enough to turn a tag update into a failed copy.
   `TestStore_GCReferrerWithInvalidSubject`,
   `TestStore_GCReferrerWithInvalidChild`.
 - #2020's latest Codecov report puts patch coverage at **93.94%** with two lines
-  missing, both error returns that are also uncovered on `main`. The previous
-  round's report was 88.57% with four lines missing; the new tests and a shared
+  missing, both error returns that are also uncovered on `main`. The initial
+  Codecov report was 88.57% with four lines missing; the new tests and a shared
   `keepReferrer` helper closed that gap.
 - At the time of writing the account has 98 merged and 41 open pull requests;
   these four backports are among the open ones, along with the #2011
