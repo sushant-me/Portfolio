@@ -6,6 +6,12 @@
     "summary": "Six pull requests on this account were reworked this week from review comments that had been waiting — some for days, a couple for weeks. In each, the reviewer or reporter gave either a failing input"
   },
   {
+    "slug": "an-exit-code-is-a-promise",
+    "title": "An exit code is a promise",
+    "date": "2026-12-28",
+    "summary": "A CLI has a second output format that scripts depend on: the number it exits with. ORAS printed 1 for every error. Usage errors, registry failures, a cancelled read, an unknown command and a SIGTERM…"
+  },
+  {
     "slug": "five-red-checks-and-what-each-of-them-meant",
     "title": "Five red checks, and what each of them meant",
     "date": "2026-12-28",
