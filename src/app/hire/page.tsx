@@ -285,24 +285,24 @@ export default function HirePage() {
           </li>
           <li>
             <a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3Asushant-me">
-              oras-project/oras and oras-go — three merged and nine open PRs under review
+              oras-project/oras and oras-go — ten merged and two open PRs under review
             </a>
             <span>
               The ORAS CLI progress-cursor fix
-              (<a href="https://github.com/oras-project/oras/pull/2796">#2796</a>), the
-              case-insensitive drop-in prefix fix in oras-go
-              (<a href="https://github.com/oras-project/oras-go/pull/2001">#2001</a>), and the
-              mount-fallback error-origin fix
-              (<a href="https://github.com/oras-project/oras-go/pull/2007">#2007</a>) are merged.
-              Nine PRs remain open: three in the ORAS CLI — named metadata model types with
-              golden JSON tests for each JSON command (#2804), distinct exit codes for usage
-              errors and cancellation with SIGTERM handling (#2806), and unexporting the
-              <code>pullOptions</code> fields (#2807) — five in the ORAS Go library, each with
-              a regression test: config merge order, Docker Hub <code>Login</code> host
-              normalization, a <code>Tags</code> callback deadlock, zero-length
-              <code>FetchAt</code>, and <code>Delete</code> past a missing dangling blob — and
-              the v2 backport of the mount-fallback fix (#2010). All nine are open; none are
-              merged yet.
+              (<a href="https://github.com/oras-project/oras/pull/2796">#2796</a>), all seven
+              oras-go fixes
+              (<a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3Asushant-me">#2001–#2007</a>),
+              the v2 backport of the mount-fallback fix
+              (<a href="https://github.com/oras-project/oras-go/pull/2010">#2010</a>), and the
+              pullOptions cleanup
+              (<a href="https://github.com/oras-project/oras/pull/2807">#2807</a>) are merged:
+              case-insensitive <code>registries.conf</code> drop-in prefixes, config tier order,
+              Docker Hub <code>Login</code> host normalization, a <code>Tags</code> callback
+              deadlock, zero-length <code>FetchAt</code>, <code>Delete</code> past a missing
+              dangling blob, and mount-fallback error origins — each with a regression test that
+              fails on unpatched code. Two ORAS CLI changes remain open: named metadata model
+              types with golden JSON tests for each JSON command (#2804), and distinct exit
+              codes for usage errors and cancellation with SIGTERM handling (#2806).
             </span>
           </li>
           <li>

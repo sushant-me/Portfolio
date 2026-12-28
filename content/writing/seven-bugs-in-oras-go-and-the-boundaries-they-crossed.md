@@ -8,7 +8,7 @@ source: https://github.com/sushant-me/writeups/blob/main/2026-12-28-seven-bugs-i
 In one day, six bug reports from `thisis-manan` and one from `TanvirTian`
 landed against `oras-go`, the Go library behind the ORAS registry tooling.
 I fixed all seven, each with a regression test that fails on the unpatched
-code. Two have since merged ([#2001](https://github.com/oras-project/oras-go/pull/2001) and [#2007](https://github.com/oras-project/oras-go/pull/2007)); the other five are open. What makes them
+code. All seven have since merged. What makes them
 worth reading together is that they are not seven unrelated typos. Five of
 them are a boundary between two pieces of code that each assumed a slightly
 different fact.
@@ -144,6 +144,7 @@ A unit test can only assert a boundary you have named:
 - an error keeps the side it came from.
 
 The reports are the work of `thisis-manan` and `TanvirTian`; the fixes and
-their tests are in the seven PRs linked above. Two have merged
-([#2001](https://github.com/oras-project/oras-go/pull/2001) and [#2007](https://github.com/oras-project/oras-go/pull/2007));
-the other five remain open and awaiting review.
+their tests are in the seven PRs linked above. All seven have merged, and the
+mount-fallback fix was also backported to `v2` as
+[#2010](https://github.com/oras-project/oras-go/pull/2010), merged the same
+day.
