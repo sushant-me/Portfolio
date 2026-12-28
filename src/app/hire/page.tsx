@@ -230,6 +230,28 @@ export default function HirePage() {
             </span>
           </li>
           <li>
+            <a href="https://github.com/open-telemetry/opentelemetry-go/pulls?q=is%3Apr+author%3Asushant-me">
+              open-telemetry/opentelemetry-go
+            </a>
+            <span>
+              Two merged fixes in the Go SDK: OTLP log exporter compression environment variables
+              are read case-insensitively (#9230), and Version() reports the registered module
+              version (#9232). A third — invalid Logs-specific INSECURE values fail closed
+              (#9231) — is open with two maintainer approvals and all 51 checks green.
+            </span>
+          </li>
+          <li>
+            <a href="https://github.com/trailofbits/skills/pulls?q=is%3Apr+author%3Asushant-me">
+              trailofbits/skills and trailofbits/it-depends
+            </a>
+            <span>
+              Merged upstream fixes: two in trailofbits/skills (#346, #347) and five test-coverage
+              PRs in trailofbits/it-depends (#254, #255, #256, #257, #262). Six further skills PRs
+              are open under review, including the gh-cli hook launch fix for Windows Codex
+              (#561).
+            </span>
+          </li>
+          <li>
             <a href="https://github.com/google/s2geometry/issues?q=is%3Aissue+author%3Asushant-me">
               google/s2geometry — five memory-safety issues
             </a>
@@ -259,6 +281,20 @@ export default function HirePage() {
             <span>
               Open pull request: framework-reserved MCP tool names that the toolset cannot observe.
               It is labelled open here because it is open; nothing has been merged.
+            </span>
+          </li>
+          <li>
+            <a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3Asushant-me">
+              oras-project/oras and oras-go — nine open PRs under review
+            </a>
+            <span>
+              Two in the ORAS CLI — restoring the terminal cursor before the progress manager&rsquo;s
+              Close returns (#2796), and named metadata model types with golden JSON tests for each
+              JSON command (#2804) — and seven in the ORAS Go library, each with a regression test:
+              config merge order, case-insensitive <code>registries.conf</code> drop-ins, Docker Hub
+              <code>Login</code> host normalization, a <code>Tags</code> callback deadlock, zero-length
+              <code>FetchAt</code>, <code>Delete</code> past a missing dangling blob, and mount-fallback
+              error origins. All nine are open; none are merged yet.
             </span>
           </li>
           <li>
