@@ -129,7 +129,7 @@ level.
 
 All ORAS CI passes on the PR, including `build`, `test-windows`, `e2e-k8s`,
 `lint`, DCO, licence and vulnerability checks; codecov reports every modified
-and coverable line covered. The PR is open and awaiting review.
+and coverable line covered. The PR was merged on 28 December 2026.
 
 ## What this does and does not show
 
