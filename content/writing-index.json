@@ -24,6 +24,12 @@
     "summary": "The gh-cli plugin ships five hooks. On POSIX they run, and their 123 tests were green. On Windows Codex, every one of those five commands failed before its script was reached: PowerShell evaluated…"
   },
   {
+    "slug": "validated-against-one-host-stored-under-another",
+    "title": "Validated against one host, stored under another",
+    "date": "2026-12-28",
+    "summary": "oras login DOCKER.IO with a wrong password could replace a valid Docker Hub credential. The validation went to DOCKER.IO, which redirects to a page that answers 200 without asking for a password; the"
+  },
+  {
     "slug": "four-fixes-four-ways-of-proving-them",
     "title": "Four fixes, four ways of proving them",
     "date": "2026-10-29",
