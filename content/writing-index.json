@@ -1,5 +1,11 @@
 [
   {
+    "slug": "a-review-comment-is-a-test",
+    "title": "A review comment is a test",
+    "date": "2026-12-28",
+    "summary": "Six pull requests on this account got reviewed this week. In each, the reviewer gave either a failing input or a design constraint that the code — or worse, a new test — had assumed away. Those…"
+  },
+  {
     "slug": "five-red-checks-and-what-each-of-them-meant",
     "title": "Five red checks, and what each of them meant",
     "date": "2026-12-28",

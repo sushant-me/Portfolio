@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://sushantpoudel2028.com.np/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>A review comment is a test</title>
+      <link>https://sushantpoudel2028.com.np/writing/a-review-comment-is-a-test</link>
+      <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/a-review-comment-is-a-test</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>Six pull requests on this account got reviewed this week. In each, the reviewer gave either a failing input or a design constraint that the code — or worse, a new test — had assumed away. Those…</description>
+    </item>
+    <item>
       <title>Five red checks, and what each of them meant</title>
       <link>https://sushantpoudel2028.com.np/writing/five-red-checks-and-what-each-of-them-meant</link>
       <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/five-red-checks-and-what-each-of-them-meant</guid>
