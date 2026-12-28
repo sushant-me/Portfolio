@@ -24,6 +24,12 @@
     "summary": "In one day, six bug reports from thisis-manan and one from TanvirTian landed against oras-go, the Go library behind the ORAS registry tooling. I fixed all seven, each with a regression test that…"
   },
   {
+    "slug": "stdout-is-for-data-stderr-is-for-progress",
+    "title": "stdout is for data, stderr is for progress",
+    "date": "2026-12-28",
+    "summary": "When oras push --format json ran without a terminal, the JSON on stdout was clean — and the progress was gone. The display layer kept stdout clean by throwing progress away. The fix puts progress on…"
+  },
+  {
     "slug": "ten-oras-pull-requests-in-one-day",
     "title": "Ten ORAS pull requests in one day, and the two still open",
     "date": "2026-12-28",

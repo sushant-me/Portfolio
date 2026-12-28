@@ -35,6 +35,13 @@
       <description>In one day, six bug reports from thisis-manan and one from TanvirTian landed against oras-go, the Go library behind the ORAS registry tooling. I fixed all seven, each with a regression test that…</description>
     </item>
     <item>
+      <title>stdout is for data, stderr is for progress</title>
+      <link>https://sushantpoudel2028.com.np/writing/stdout-is-for-data-stderr-is-for-progress</link>
+      <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/stdout-is-for-data-stderr-is-for-progress</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>When oras push --format json ran without a terminal, the JSON on stdout was clean — and the progress was gone. The display layer kept stdout clean by throwing progress away. The fix puts progress on…</description>
+    </item>
+    <item>
       <title>Ten ORAS pull requests in one day, and the two still open</title>
       <link>https://sushantpoudel2028.com.np/writing/ten-oras-pull-requests-in-one-day</link>
       <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/ten-oras-pull-requests-in-one-day</guid>
