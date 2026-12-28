@@ -285,7 +285,7 @@ export default function HirePage() {
           </li>
           <li>
             <a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3Asushant-me">
-              oras-project/oras and oras-go — ten merged and two open PRs under review
+              oras-project/oras and oras-go — ten merged and three open PRs under review
             </a>
             <span>
               The ORAS CLI progress-cursor fix
@@ -300,9 +300,10 @@ export default function HirePage() {
               Docker Hub <code>Login</code> host normalization, a <code>Tags</code> callback
               deadlock, zero-length <code>FetchAt</code>, <code>Delete</code> past a missing
               dangling blob, and mount-fallback error origins — each with a regression test that
-              fails on unpatched code. Two ORAS CLI changes remain open: named metadata model
-              types with golden JSON tests for each JSON command (#2804), and distinct exit
-              codes for usage errors and cancellation with SIGTERM handling (#2806).
+              fails on unpatched code. Three ORAS PRs remain open: named metadata model
+              types with golden JSON tests for each JSON command (#2804), distinct exit
+              codes for usage errors and cancellation with SIGTERM handling (#2806), and a
+              symlink-alias duplicate-name fix in oras-go (#2011).
             </span>
           </li>
           <li>
