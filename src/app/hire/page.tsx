@@ -285,27 +285,28 @@ export default function HirePage() {
           </li>
           <li>
             <a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3Asushant-me">
-              oras-project/oras and oras-go — ten merged and seven open PRs under review
+              oras-project/oras and oras-go — eleven merged and six open PRs under review
             </a>
             <span>
               The ORAS CLI progress-cursor fix
               (<a href="https://github.com/oras-project/oras/pull/2796">#2796</a>), all seven
               oras-go fixes
               (<a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3Asushant-me">#2001–#2007</a>),
-              the v2 backport of the mount-fallback fix
-              (<a href="https://github.com/oras-project/oras-go/pull/2010">#2010</a>), and the
+              the v2 backports of the mount-fallback fix
+              (<a href="https://github.com/oras-project/oras-go/pull/2010">#2010</a>) and the Tags callback
+              deadlock (<a href="https://github.com/oras-project/oras-go/pull/2017">#2017</a>), and the
               pullOptions cleanup
               (<a href="https://github.com/oras-project/oras/pull/2807">#2807</a>) are merged:
               case-insensitive <code>registries.conf</code> drop-in prefixes, config tier order,
               Docker Hub <code>Login</code> host normalization, a <code>Tags</code> callback
               deadlock, zero-length <code>FetchAt</code>, <code>Delete</code> past a missing
               dangling blob, and mount-fallback error origins — each with a regression test that
-              fails on unpatched code. Seven ORAS PRs remain open: named metadata model
+              fails on unpatched code. Six ORAS PRs remain open: named metadata model
               types with golden JSON tests for each JSON command (#2804), distinct exit
               codes for usage errors and cancellation with SIGTERM handling (#2806), a
-              symlink-alias duplicate-name fix in oras-go (#2011), and four v2 backports:
-              the Tags callback deadlock (#2017), root tagging when PreCopy skips it
-              (#2018), Delete/AutoGC fixes (#2019), and GC referrer reachability (#2020).
+              symlink-alias duplicate-name fix in oras-go (#2011), and three v2 backports:
+              root tagging when PreCopy skips it (#2018), Delete/AutoGC fixes (#2019), and
+              GC referrer reachability (#2020).
             </span>
           </li>
           <li>

@@ -22,10 +22,10 @@ referrer-reachability fix ([#2012](https://github.com/oras-project/oras-go/issue
 [PR #2020](https://github.com/oras-project/oras-go/pull/2020)). The fifth, Docker
 Hub credentials in a memory store, was left with the author of the original fix.
 
-All four are green and open; #2017, #2018 and #2019 are approved, and #2020 is
-awaiting review. The most useful part of the exercise was that a backport is not
-a cherry-pick. On `v2`, a reviewer caught a missing prerequisite that was invisible
-on `main`.
+All four are green: #2017 merged on 28 December after two approvals, #2018 and
+#2019 are approved, and #2020 is awaiting review. The most useful part of the
+exercise was that a backport is not a cherry-pick. On `v2`, a reviewer caught a
+missing prerequisite that was invisible on `main`.
 
 ## The four ports
 
@@ -157,11 +157,13 @@ left to fix. The review comment supplied the missing input.
 
 ## What is fixed and what is not
 
-At the time of writing, the four backport PRs are open on `v2`, all checks pass
-(11 per PR; DCO included), and `go test -race` on the touched package, the full
+At the time of writing, #2017 is merged into `v2` after two approvals; the
+other three backport PRs are open on `v2`, all checks pass (11 per PR; DCO
+included), and `go test -race` on the touched package, the full
 `go test ./...` (26 packages), `go vet ./...` and `gofmt` pass on each branch.
-Reviewers have approved #2017 (two approvals), #2018 and #2019. They have not
-merged yet, so I am not claiming the fixes are released to `v2.7.x` users.
+Reviewers have approved #2018 and #2019; #2020 is awaiting review. The three
+open PRs have not merged yet, so I am not claiming those three are released to
+`v2.7.x` users.
 
 Two things are deliberately outside this set:
 
@@ -194,7 +196,7 @@ already replaced on `main` was enough to turn a tag update into a failed copy.
   missing, both error returns that are also uncovered on `main`. The initial
   Codecov report was 88.57% with four lines missing; the new tests and a shared
   `keepReferrer` helper closed that gap.
-- At the time of writing the account has 98 merged and 41 open pull requests;
-  these four backports are among the open ones, along with the #2011
-  symlink-alias fix and the two ORAS CLI PRs. The live counts stay at
-  [sushantpoudel2028.com.np](https://sushantpoudel2028.com.np).
+- At the time of writing the account has 99 merged and 40 open pull requests;
+  #2017 is the merged backport, and the other three are among the open ones,
+  along with the #2011 symlink-alias fix and the two ORAS CLI PRs. The live
+  counts stay at [sushantpoudel2028.com.np](https://sushantpoudel2028.com.np).
