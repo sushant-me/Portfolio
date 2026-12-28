@@ -12,6 +12,12 @@
     "summary": "Five automated checks on this account were red this morning, and they had five different causes. In none of them was the obvious reading — \"the thing being checked is broken\" — the whole story. Each…"
   },
   {
+    "slug": "the-cursor-that-stayed-hidden-after-close",
+    "title": "The cursor that stayed hidden after Close",
+    "date": "2026-12-28",
+    "summary": "oras pull, push and cp hide the terminal cursor while the progress view draws, and restore it when the command finishes. About one run in a hundred left it hidden after exit. The cause was shutdown…"
+  },
+  {
     "slug": "the-hook-that-failed-before-bash-started",
     "title": "The hook that failed before bash started",
     "date": "2026-12-28",

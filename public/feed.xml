@@ -21,6 +21,13 @@
       <description>Five automated checks on this account were red this morning, and they had five different causes. In none of them was the obvious reading — &quot;the thing being checked is broken&quot; — the whole story. Each…</description>
     </item>
     <item>
+      <title>The cursor that stayed hidden after Close</title>
+      <link>https://sushantpoudel2028.com.np/writing/the-cursor-that-stayed-hidden-after-close</link>
+      <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/the-cursor-that-stayed-hidden-after-close</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>oras pull, push and cp hide the terminal cursor while the progress view draws, and restore it when the command finishes. About one run in a hundred left it hidden after exit. The cause was shutdown…</description>
+    </item>
+    <item>
       <title>The hook that failed before bash started</title>
       <link>https://sushantpoudel2028.com.np/writing/the-hook-that-failed-before-bash-started</link>
       <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/the-hook-that-failed-before-bash-started</guid>
