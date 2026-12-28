@@ -12,6 +12,12 @@
     "summary": "Five automated checks on this account were red this morning, and they had five different causes. In none of them was the obvious reading — \"the thing being checked is broken\" — the whole story. Each…"
   },
   {
+    "slug": "seven-bugs-in-oras-go-and-the-boundaries-they-crossed",
+    "title": "Seven bugs in oras-go, and the boundaries they crossed",
+    "date": "2026-12-28",
+    "summary": "In one day, six bug reports from thisis-manan and one from TanvirTian landed against oras-go, the Go library behind the ORAS registry tooling. I fixed all seven, each with a regression test that…"
+  },
+  {
     "slug": "the-cursor-that-stayed-hidden-after-close",
     "title": "The cursor that stayed hidden after Close",
     "date": "2026-12-28",

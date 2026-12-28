@@ -21,6 +21,13 @@
       <description>Five automated checks on this account were red this morning, and they had five different causes. In none of them was the obvious reading — &quot;the thing being checked is broken&quot; — the whole story. Each…</description>
     </item>
     <item>
+      <title>Seven bugs in oras-go, and the boundaries they crossed</title>
+      <link>https://sushantpoudel2028.com.np/writing/seven-bugs-in-oras-go-and-the-boundaries-they-crossed</link>
+      <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/seven-bugs-in-oras-go-and-the-boundaries-they-crossed</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>In one day, six bug reports from thisis-manan and one from TanvirTian landed against oras-go, the Go library behind the ORAS registry tooling. I fixed all seven, each with a regression test that…</description>
+    </item>
+    <item>
       <title>The cursor that stayed hidden after Close</title>
       <link>https://sushantpoudel2028.com.np/writing/the-cursor-that-stayed-hidden-after-close</link>
       <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/the-cursor-that-stayed-hidden-after-close</guid>
