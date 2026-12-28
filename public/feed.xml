@@ -28,6 +28,13 @@
       <description>In one day, six bug reports from thisis-manan and one from TanvirTian landed against oras-go, the Go library behind the ORAS registry tooling. I fixed all seven, each with a regression test that…</description>
     </item>
     <item>
+      <title>Ten ORAS pull requests in one day, and the two still open</title>
+      <link>https://sushantpoudel2028.com.np/writing/ten-oras-pull-requests-in-one-day</link>
+      <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/ten-oras-pull-requests-in-one-day</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>On 28 December 2026, ten pull requests I wrote for the ORAS registry tooling merged: two in the CLI and eight in oras-go, including a v2 backport. Two more CLI changes are open and green. The…</description>
+    </item>
+    <item>
       <title>The cursor that stayed hidden after Close</title>
       <link>https://sushantpoudel2028.com.np/writing/the-cursor-that-stayed-hidden-after-close</link>
       <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/the-cursor-that-stayed-hidden-after-close</guid>
