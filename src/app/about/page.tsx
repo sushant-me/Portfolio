@@ -256,7 +256,7 @@ export default function AboutPage() {
           against their public source by{" "}
           <a href="https://github.com/sushant-me/reputation">sushant-me/reputation</a>, a script
           that goes red when a source stops saying what the claim says. Coverage is stated rather
-          than implied: 28 claims, 20 checked live, and it does not yet extend to every page on
+          than implied: 29 claims, 21 checked live, and it does not yet extend to every page on
           this site. Where a result went against me, the writing says so — the evaluation that
           contradicted its own hypothesis is the clearest example, and it is the one I would show
           first.
