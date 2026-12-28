@@ -1,11 +1,11 @@
 ---
 title: Five red checks, and what each of them meant
 date: 2026-12-28
-summary: Five scheduled checks on this account were red this morning, and they had five different causes. In none of them was the obvious reading — "the thing being checked is broken" — the whole story. Each…
+summary: Five automated checks on this account were red this morning, and they had five different causes. In none of them was the obvious reading — "the thing being checked is broken" — the whole story. Each…
 source: https://github.com/sushant-me/writeups/blob/main/2026-12-28-five-red-checks-and-what-each-of-them-meant.md
 ---
 
-Five scheduled checks on this account were red this morning, and they had five
+Five automated checks on this account were red this morning, and they had five
 different causes. In none of them was the obvious reading — "the thing being
 checked is broken" — the whole story. Each fix was verified by the check going
 green on the run that had been failing.
@@ -97,7 +97,7 @@ with no candidate files), **zero findings**.
 
 ## 4. A formatting gate hiding everything behind it
 
-`enhancing-guard`'s open-source repository
+`enhancing-guard`'s repository
 ([`sushant-me/enhancing-guard`](https://github.com/sushant-me/enhancing-guard))
 failed CI on every run since its first on 2026-12-17. The failed step was always
 `gofmt`: 89 tracked `.go` files were not gofmt-formatted, and because gofmt came
@@ -133,10 +133,10 @@ FAIL  Settings renders       expected "SELF-CHECK" and an "Settings —" heading
 PASS  in-app self-check      6 pass, 0 fail
 ```
 
-The app was up — the shell and its own self-check passed. The 2026-11-25
-redesign (the commit before the first red run) replaced those four
-labels/headings with "Ask anything.", "Study notes", "Chats" and "Self-check";
-the smoke script still asserted the old copy. Updated the four expectations
+The app was up — the shell and its own self-check passed. The redesign committed
+on 2026-11-25 (the morning of the first red run) replaced those four strings with
+"Ask anything.", "Study notes", "Chats" and "Self-check"; the smoke script still
+asserted the old copy. Updated the four expectations
 ([`14a2498`](https://github.com/sushant-me/sahayogi/commit/14a2498)) and verified
 against the live deployment at hackthon-dcdf7.web.app: smoke 6/6, walkthrough 6/6
 beats, accessibility audit clean. Live checks run success.
