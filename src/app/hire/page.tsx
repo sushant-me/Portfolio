@@ -285,16 +285,18 @@ export default function HirePage() {
           </li>
           <li>
             <a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3Asushant-me">
-              oras-project/oras and oras-go — nine open PRs under review
+              oras-project/oras and oras-go — ten open PRs under review
             </a>
             <span>
-              Two in the ORAS CLI — restoring the terminal cursor before the progress manager&rsquo;s
-              Close returns (#2796), and named metadata model types with golden JSON tests for each
-              JSON command (#2804) — and seven in the ORAS Go library, each with a regression test:
+              Three in the ORAS CLI — restoring the terminal cursor before the progress
+              manager&rsquo;s Close returns (#2796), named metadata model types with golden JSON tests
+              for each JSON command (#2804), and distinct exit codes for usage errors and
+              cancellation with SIGTERM handling (#2806) — and seven in the ORAS Go library, each
+              with a regression test:
               config merge order, case-insensitive <code>registries.conf</code> drop-ins, Docker Hub
               <code>Login</code> host normalization, a <code>Tags</code> callback deadlock, zero-length
               <code>FetchAt</code>, <code>Delete</code> past a missing dangling blob, and mount-fallback
-              error origins. All nine are open; none are merged yet.
+              error origins. All ten are open; none are merged yet.
             </span>
           </li>
           <li>
