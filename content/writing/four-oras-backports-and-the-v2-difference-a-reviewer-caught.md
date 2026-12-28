@@ -22,10 +22,10 @@ referrer-reachability fix ([#2012](https://github.com/oras-project/oras-go/issue
 [PR #2020](https://github.com/oras-project/oras-go/pull/2020)). The fifth, Docker
 Hub credentials in a memory store, was left with the author of the original fix.
 
-All four are green: #2017 merged on 28 December after two approvals, #2018 and
-#2019 are approved, and #2020 is awaiting review. The most useful part of the
-exercise was that a backport is not a cherry-pick. On `v2`, a reviewer caught a
-missing prerequisite that was invisible on `main`.
+Three of the four are merged: #2017, #2019 and #2020 merged on 28 December.
+#2018 has one approval and an addressed test suggestion, and is awaiting merge.
+The most useful part of the exercise was that a backport is not a cherry-pick.
+On `v2`, a reviewer caught a missing prerequisite that was invisible on `main`.
 
 ## The four ports
 
@@ -157,13 +157,12 @@ left to fix. The review comment supplied the missing input.
 
 ## What is fixed and what is not
 
-At the time of writing, #2017 is merged into `v2` after two approvals; the
-other three backport PRs are open on `v2`, all checks pass (11 per PR; DCO
-included), and `go test -race` on the touched package, the full
-`go test ./...` (26 packages), `go vet ./...` and `gofmt` pass on each branch.
-Reviewers have approved #2018 and #2019; #2020 is awaiting review. The three
-open PRs have not merged yet, so I am not claiming those three are released to
-`v2.7.x` users.
+At the time of writing, #2017, #2019 and #2020 are merged into `v2`. #2018 is
+open on `v2`; all checks pass (11 per PR; DCO included), and `go test -race`
+on the touched package, the full `go test ./...` (26 packages), `go vet ./...`
+and `gofmt` pass on each branch. Reviewers have approved #2018; a test
+suggestion from TerryHowe was addressed. #2018 has not merged yet, so I am not
+claiming it is released to `v2.7.x` users.
 
 Two things are deliberately outside this set:
 
@@ -196,7 +195,8 @@ already replaced on `main` was enough to turn a tag update into a failed copy.
   missing, both error returns that are also uncovered on `main`. The initial
   Codecov report was 88.57% with four lines missing; the new tests and a shared
   `keepReferrer` helper closed that gap.
-- At the time of writing the account has 99 merged and 40 open pull requests;
-  #2017 is the merged backport, and the other three are among the open ones,
-  along with the #2011 symlink-alias fix and the two ORAS CLI PRs. The live
-  counts stay at [sushantpoudel2028.com.np](https://sushantpoudel2028.com.np).
+- At the time of writing the account has 101 merged and 38 open pull requests;
+  three of the backports (#2017, #2019 and #2020) are merged, and #2018 is
+  among the open ones, along with the #2011 symlink-alias fix and the two ORAS
+  CLI PRs. The live counts stay at
+  [sushantpoudel2028.com.np](https://sushantpoudel2028.com.np).
