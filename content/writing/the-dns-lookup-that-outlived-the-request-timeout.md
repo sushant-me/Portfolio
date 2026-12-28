@@ -153,6 +153,11 @@ I ran the checks the repository's CI runs, with Rust 1.98.1:
 - `cargo test --workspace --lib --tests --features blocking` — **325 passed,
   0 failed, 2 ignored** across 14 test binaries, including the three new
   tests.
+- `cargo test --workspace --lib --tests --no-default-features --features
+  native-tls,test-registry,blocking` — **325 passed, 0 failed, 2 ignored**
+  across the same 14 binaries; this is the TLS backend the repository's
+  `just test` runs first. The `rustls-tls-no-provider` and no-TLS feature
+  checks also compile.
 - `cargo test --doc --all --features blocking` — 4 passed.
 - `RUSTDOCFLAGS="-D warnings" cargo doc --workspace --all-features --no-deps`
   — pass.
