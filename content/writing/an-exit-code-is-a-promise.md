@@ -29,7 +29,7 @@ for everything else. `main.go` now uses `signal.NotifyContext` with
 arrives so a second Ctrl-C terminates the process, and exits with
 `oerrors.ExitCode`.
 
-That part was a day's work and three commits. The rest was the review.
+That part was a day's work. The rest was the review.
 
 ## Unknown commands never reached the exit-code mapping
 
@@ -64,9 +64,9 @@ Making a parent command runnable changes its help output: Cobra's default usage
 template prints the runnable usage line and then the subcommand line, so the
 group would show its usage twice. The fix narrows the template's runnable branch
 to leaf commands, leaving subcommand groups with the single
-`oras repo [command]` line they had before. I compared `--help` for all 33
-command paths, the four shell-completion scripts and `__complete` output before
-and after: byte-identical. The only thing that changed is the exit code for an
+`oras repo [command]` line they had before. I compared `--help` for every command,
+the four shell-completion scripts and `__complete` output before and after:
+byte-identical. The only thing that changed is the exit code for an
 unknown command: `oras bogus` went from `1` to `2`, and `oras repo bogus` from
 `0` to `2`.
 
