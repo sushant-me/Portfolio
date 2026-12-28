@@ -21,6 +21,13 @@
       <description>Five automated checks on this account were red this morning, and they had five different causes. In none of them was the obvious reading — &quot;the thing being checked is broken&quot; — the whole story. Each…</description>
     </item>
     <item>
+      <title>The hook that failed before bash started</title>
+      <link>https://sushantpoudel2028.com.np/writing/the-hook-that-failed-before-bash-started</link>
+      <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/the-hook-that-failed-before-bash-started</guid>
+      <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
+      <description>The gh-cli plugin ships five hooks. On POSIX they run, and their 123 tests were green. On Windows Codex, every one of those five commands failed before its script was reached: PowerShell evaluated…</description>
+    </item>
+    <item>
       <title>Four fixes, four ways of proving them</title>
       <link>https://sushantpoudel2028.com.np/writing/four-fixes-four-ways-of-proving-them</link>
       <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/four-fixes-four-ways-of-proving-them</guid>
