@@ -141,6 +141,13 @@
 /robots.txt
   Cache-Control: public, max-age=0, must-revalidate
 
+# Machine-readable discovery for AI answer engines. Both change when the content
+# changes (llms-full.txt is regenerated on every build), so they are never pinned.
+/llms.txt
+  Cache-Control: public, max-age=0, must-revalidate
+/llms-full.txt
+  Cache-Control: public, max-age=0, must-revalidate
+
 # RFC 9116 says a security.txt should not be cached for long: the contact has to
 # be retireable. One hour is short enough to matter and long enough to avoid an
 # origin hit per request.

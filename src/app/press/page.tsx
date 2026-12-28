@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import CrossNav from "@/components/CrossNav";
-import { SITE, breadcrumbList, pageNode } from "@/lib/site";
+import { ALTERNATE_TYPES, SITE, breadcrumbList, pageNode } from "@/lib/site";
 import "./press.css";
 
 const BASE = SITE;
@@ -20,7 +20,7 @@ export const metadata: Metadata = {
   title: "Press & Author — Sushant Poudel",
   description:
     "Author and expert-comment details for Sushant Poudel: AI agent security, LLM evaluation and verification, MCP tool shadowing, and memory safety.",
-  alternates: { canonical: `${BASE}/press` },
+  alternates: { canonical: `${BASE}/press`, types: ALTERNATE_TYPES },
   openGraph: {
     title: "Press & Author — Sushant Poudel",
     description:

@@ -4,6 +4,7 @@ import JsonLd from "@/components/JsonLd";
 import CrossNav from "@/components/CrossNav";
 import { getPosts, formatDate } from "@/lib/writing";
 import {
+  ALTERNATE_TYPES,
   SITE,
   PERSON_ID,
   breadcrumbList,
@@ -21,7 +22,7 @@ const DESCRIPTION = metaDescription(
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: `${BASE}/writing` },
+  alternates: { canonical: `${BASE}/writing`, types: ALTERNATE_TYPES },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,

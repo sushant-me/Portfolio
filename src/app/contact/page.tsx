@@ -3,6 +3,7 @@ import Link from "next/link";
 import JsonLd from "@/components/JsonLd";
 import CrossNav from "@/components/CrossNav";
 import {
+  ALTERNATE_TYPES,
   SITE,
   EMAIL,
   breadcrumbList,
@@ -20,7 +21,7 @@ const DESCRIPTION = metaDescription(
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: `${BASE}/contact` },
+  alternates: { canonical: `${BASE}/contact`, types: ALTERNATE_TYPES },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,

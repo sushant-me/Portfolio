@@ -7,6 +7,7 @@ import { CV_PDFS } from "@/lib/cv";
 import JsonLd from "@/components/JsonLd";
 import CrossNav from "@/components/CrossNav";
 import {
+  ALTERNATE_TYPES,
   SITE,
   EMAIL,
   PERSON_ID,
@@ -38,7 +39,7 @@ const DESCRIPTION = metaDescription(
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: `${BASE}/cv` },
+  alternates: { canonical: `${BASE}/cv`, types: ALTERNATE_TYPES },
   openGraph: {
     title: TITLE,
     description: DESCRIPTION,

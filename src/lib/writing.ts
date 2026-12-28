@@ -80,6 +80,17 @@ function demoteBodyH1(html: string): string {
   return html.replace(/<h1(\s[^>]*)?>([\s\S]*?)<\/h1>/gi, "<h2$1>$2</h2>");
 }
 
+/**
+ * Scrolling a wide code block with a mouse is easy; with a keyboard it is
+ * impossible unless the <pre> can take focus (axe: scrollable-region-focusable,
+ * WCAG 2.1.1). Marked emits plain <pre>; this adds tabindex="0" where it is absent.
+ * Strings inside code are HTML-escaped by marked, so the tag match cannot be
+ * confused with displayed code.
+ */
+function focusablePre(html: string): string {
+  return html.replace(/<pre(?![^>]*\btabindex=)([^>]*)>/gi, '<pre tabindex="0"$1>');
+}
+
 export function getPost(slug: string): Post | null {
   const file = path.join(DIR, `${slug}.md`);
   if (!fs.existsSync(file)) return null;
@@ -94,8 +105,23 @@ export function getPost(slug: string): Post | null {
     source: meta.source ?? "",
     words,
     minutes: readingMinutes(body),
-    html: demoteBodyH1(marked.parse(body, { async: false }) as string),
+    html: focusablePre(demoteBodyH1(marked.parse(body, { async: false }) as string)),
   };
+}
+
+/**
+ * The raw Markdown body of a post, with its frontmatter removed.
+ *
+ * `getPost` returns rendered HTML for the page; the machine-readable full-text
+ * file (`/llms-full.txt`) wants the Markdown exactly as authored, including the
+ * fences and links that HTML strips down to elements. Both read the same file
+ * through the same frontmatter parser, so the two outputs cannot disagree about
+ * where the body starts.
+ */
+export function getPostMarkdown(slug: string): string | null {
+  const file = path.join(DIR, `${slug}.md`);
+  if (!fs.existsSync(file)) return null;
+  return parseFrontmatter(fs.readFileSync(file, "utf-8")).body;
 }
 
 export function formatDate(iso: string): string {

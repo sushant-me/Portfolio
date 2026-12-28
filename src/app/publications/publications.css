@@ -86,7 +86,7 @@
   margin-top: 8px;
 }
 
-.pub-doi a { color: #7cb0ff; text-decoration: none; }
+.pub-doi a { color: #7cb0ff; text-decoration: underline; text-underline-offset: 3px; }
 .pub-doi a:hover { text-decoration: underline; }
 
 /* What a reader can actually check. Muted on purpose: it is a disclosure, not a badge. */
@@ -94,7 +94,9 @@
   font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 11px;
   letter-spacing: 0.02em;
-  color: #5d667d;
+  /* Was #5d667d: 3.3–3.5:1 on the page background, under AA for 11px text.
+     #8d97ad is ~6.7:1 and stays quieter than the title. */
+  color: #8d97ad;
   margin-top: 5px;
 }
 
@@ -164,4 +166,4 @@
 }
 
 .footnote { color: #6f7a90; font-size: 12.5px; line-height: 1.7; margin-top: 34px; }
-.footnote a { color: #7cb0ff; text-decoration: none; }
+.footnote a { color: #7cb0ff; text-decoration: underline; text-underline-offset: 3px; }

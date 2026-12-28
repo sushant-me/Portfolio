@@ -33,6 +33,9 @@ Name variants in use: Sushant Poudel (public name), sushant-me (GitHub), nofear9
 - [Press](https://sushantpoudel2028.com.np/press) — short and long bios, headshot, expert topics.
 - [Contact](https://sushantpoudel2028.com.np/contact) — email and profile links.
 - [Search](https://sushantpoudel2028.com.np/search?q=agent) — client-side search over the writing and papers.
+- [Full text for language models](https://sushantpoudel2028.com.np/llms-full.txt) — every
+  writing post in full plus every paper abstract, generated at build time from the same
+  content the pages render.
 
 ## Facts with sources
 

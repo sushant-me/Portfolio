@@ -16,6 +16,21 @@
 export const SITE = "https://sushantpoudel2028.com.np";
 export const EMAIL = "sushant.poudel2028@gmail.com";
 
+/**
+ * Alternate representations advertised in <head> on every page: the RSS feed and
+ * the machine-readable summary for answer engines (llms.txt).
+ *
+ * One constant because Next resolves metadata shallowly: a child page's
+ * `alternates` replaces the layout's `alternates` object rather than merging into
+ * it. The map used to live only in layout.tsx, so it was emitted on pages that set
+ * no canonical — which is none of them. Every page now spreads this next to its
+ * canonical, which is what makes the feed and llms.txt discoverable from <head>.
+ */
+export const ALTERNATE_TYPES = {
+  "application/rss+xml": [{ url: "/feed.xml", title: "Sushant Poudel — Writing" }],
+  "text/markdown": [{ url: "/llms.txt", title: "Sushant Poudel — machine-readable summary" }],
+};
+
 /** One node id per entity, so every page can point at the same node. */
 /**
  * The date the homepage's own content last changed in a way a reader would notice.

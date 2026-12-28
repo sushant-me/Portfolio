@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
+import { ALTERNATE_TYPES } from "@/lib/site";
 
 /**
  * The homepage is the one indexable page whose body must be a client component:
@@ -15,7 +16,7 @@ import HomeClient from "./HomeClient";
  * the only address on the site with no stated preference.
  */
 export const metadata: Metadata = {
-  alternates: { canonical: "https://sushantpoudel2028.com.np/" },
+  alternates: { canonical: "https://sushantpoudel2028.com.np/", types: ALTERNATE_TYPES },
 };
 
 export default function Page() {

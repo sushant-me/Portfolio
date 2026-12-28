@@ -5,6 +5,7 @@ import JsonLd from "@/components/JsonLd";
 import CrossNav from "@/components/CrossNav";
 import { PAPERS } from "../../../../content/publications";
 import {
+  ALTERNATE_TYPES,
   SITE,
   WEBSITE_ID,
   PERSON_ID,
@@ -88,7 +89,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: ALTERNATE_TYPES },
     openGraph: {
       title,
       description,
@@ -354,7 +355,7 @@ export default async function Paper({ params }: { params: Promise<{ slug: string
         <p className="artifact-note">{ARTIFACT_TEXT[p.artifact]}</p>
 
         <div className="abstract-label">Cite this</div>
-        <pre className="bibtex">{bib}</pre>
+        <pre className="bibtex" tabIndex={0}>{bib}</pre>
 
         {/* The landing page for a paper is also where a reader decides whether to
             trust its author. Both links exist so that check is one click rather

@@ -85,6 +85,12 @@
 .post-body a { color: #7cb0ff; text-decoration: none; border-bottom: 1px solid rgba(124, 176, 255, 0.3); }
 .post-body a:hover { border-bottom-color: #7cb0ff; }
 
+/* Horizontally scrollable code blocks need keyboard focus (WCAG 2.1.1). */
+pre:focus-visible {
+  outline: 2px solid #7cb0ff;
+  outline-offset: 2px;
+}
+
 .post-body strong { color: #f4f6fa; font-weight: 640; }
 
 .post-body ul, .post-body ol { margin: 0 0 18px; padding-left: 22px; }
@@ -146,7 +152,7 @@
   color: #8d97ad;
 }
 
-.post-source a { color: #7cb0ff; text-decoration: none; }
+.post-source a { color: #7cb0ff; text-decoration: underline; text-underline-offset: 3px; }
 
 /* ── related posts + onward links ──
    Added because every post ended in a dead end: the source footnote pointed off-site
@@ -196,7 +202,7 @@
   color: #b9c4d6;
 }
 
-.post-next a { color: #7cb0ff; text-decoration: none; }
+.post-next a { color: #7cb0ff; text-decoration: underline; text-underline-offset: 3px; }
 .post-next a:hover { text-decoration: underline; }
 
 .post .xnav { margin-top: 36px; }

@@ -6,6 +6,7 @@ import SearchClient, { type SearchDoc } from "./SearchClient";
 import { getPosts, formatDate } from "@/lib/writing";
 import { PAPERS } from "../../../content/publications";
 import {
+  ALTERNATE_TYPES,
   SITE,
   breadcrumbList,
   metaDescription,
@@ -22,7 +23,7 @@ const DESCRIPTION = metaDescription(
 export const metadata: Metadata = {
   title: TITLE,
   description: DESCRIPTION,
-  alternates: { canonical: `${BASE}/search` },
+  alternates: { canonical: `${BASE}/search`, types: ALTERNATE_TYPES },
   // Search-results pages are not useful as search results themselves: the same
   // content is already indexed at its own URL, and a results page indexed on its
   // query string is an infinite set of thin URLs. `follow` stays on so the links

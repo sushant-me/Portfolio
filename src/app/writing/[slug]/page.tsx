@@ -12,6 +12,7 @@ import {
   sectionFor,
 } from "@/lib/writing";
 import {
+  ALTERNATE_TYPES,
   SITE,
   WEBSITE_ID,
   PERSON_ID,
@@ -41,7 +42,7 @@ export async function generateMetadata({
   return {
     title,
     description,
-    alternates: { canonical: url },
+    alternates: { canonical: url, types: ALTERNATE_TYPES },
     openGraph: {
       title,
       description,

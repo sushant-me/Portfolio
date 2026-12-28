@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import JsonLd from "../components/JsonLd";
-import { ENTITY_GRAPH, SITE } from "../lib/site";
+import { ALTERNATE_TYPES, ENTITY_GRAPH, SITE } from "../lib/site";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -25,10 +25,10 @@ export const metadata: Metadata = {
   metadataBase: new URL(SITE),
   // So browsers, feed readers and crawlers can find the feed. Without the
   // declaration the file exists but nothing advertises it.
+  // A child page's `alternates` replaces this object wholesale, so every page
+  // spreads ALTERNATE_TYPES next to its own canonical (see src/lib/site.ts).
   alternates: {
-    types: {
-      "application/rss+xml": [{ url: "/feed.xml", title: "Sushant Poudel — Writing" }],
-    },
+    types: ALTERNATE_TYPES,
   },
   // The name leads the title because that is the query this page has to win, and a
   // role after it tells a reader who has never heard the name why they should click.
