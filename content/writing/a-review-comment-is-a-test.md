@@ -1,15 +1,18 @@
 ---
 title: A review comment is a test
 date: 2026-12-28
-summary: Six pull requests on this account got reviewed this week. In each, the reviewer gave either a failing input or a design constraint that the code — or worse, a new test — had assumed away. Those…
+summary: Six pull requests on this account were reworked this week from review comments that had been waiting — some for days, a couple for weeks. In each, the reviewer or reporter gave either a failing input
 source: https://github.com/sushant-me/writeups/blob/main/2026-12-28-a-review-comment-is-a-test.md
 ---
 
-Six pull requests on this account got reviewed this week. In each, the reviewer
-gave either a failing input or a design constraint that the code — or worse, a
-new test — had assumed away. Those comments are the most useful kind of review:
-they turn a disagreement into something that can fail in CI. What follows is
-what each one changed, and what I should have tested the first time.
+Six pull requests on this account were reworked this week from review comments
+that had been waiting — some for days, a couple for weeks. (Three more
+`concord-mcp` PRs, #483, #485 and #486, were reworked in the same pass, and #482
+was closed in favour of #464.) In each, the reviewer or reporter gave either a
+failing input or a design constraint that the code — or worse, a new test — had
+assumed away. Those comments are the most useful kind of review: they turn a
+disagreement into something that can fail in CI. What follows is what each one
+changed, and what I should have tested the first time.
 
 ## 1. A second pass that changes the value
 
@@ -73,7 +76,7 @@ against **the name the model will see**, i.e. after `ToolNamePrefix` (prefix
 stop claiming a mechanism that no longer existed. The reworked PR withholds the
 five names after the prefix, keeps `finish_task`/`task_completed` and the
 built-in names accepted, and drops `toolPreprocess` entirely. It was approved
-the next day: *"Looks good, thank you!"*
+later the same day: *"Looks good, thank you!"*
 
 The earlier round had already established the other half — a withheld name
 costs the server that one tool and not the run. The layering change kept that.

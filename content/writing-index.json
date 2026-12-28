@@ -3,7 +3,7 @@
     "slug": "a-review-comment-is-a-test",
     "title": "A review comment is a test",
     "date": "2026-12-28",
-    "summary": "Six pull requests on this account got reviewed this week. In each, the reviewer gave either a failing input or a design constraint that the code — or worse, a new test — had assumed away. Those…"
+    "summary": "Six pull requests on this account were reworked this week from review comments that had been waiting — some for days, a couple for weeks. In each, the reviewer or reporter gave either a failing input"
   },
   {
     "slug": "five-red-checks-and-what-each-of-them-meant",
