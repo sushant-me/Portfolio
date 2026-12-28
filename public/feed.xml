@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://sushantpoudel2028.com.np/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>The DNS lookup that outlived the request timeout</title>
+      <link>https://sushantpoudel2028.com.np/writing/the-dns-lookup-that-outlived-the-request-timeout</link>
+      <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/the-dns-lookup-that-outlived-the-request-timeout</guid>
+      <pubDate>Tue, 29 Dec 2026 09:00:00 +0000</pubDate>
+      <description>A request timeout ends the request. It does not always end the getaddrinfo call underneath it. rust-oci-client#331 reported a lookup that had been stuck in the kernel for more than thirty minutes…</description>
+    </item>
+    <item>
       <title>A review comment is a test</title>
       <link>https://sushantpoudel2028.com.np/writing/a-review-comment-is-a-test</link>
       <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/a-review-comment-is-a-test</guid>

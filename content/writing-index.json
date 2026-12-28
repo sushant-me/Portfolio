@@ -1,5 +1,11 @@
 [
   {
+    "slug": "the-dns-lookup-that-outlived-the-request-timeout",
+    "title": "The DNS lookup that outlived the request timeout",
+    "date": "2026-12-29",
+    "summary": "A request timeout ends the request. It does not always end the getaddrinfo call underneath it. rust-oci-client#331 reported a lookup that had been stuck in the kernel for more than thirty minutes…"
+  },
+  {
     "slug": "a-review-comment-is-a-test",
     "title": "A review comment is a test",
     "date": "2026-12-28",
