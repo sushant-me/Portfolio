@@ -12,6 +12,12 @@
     "summary": "Five automated checks on this account were red this morning, and they had five different causes. In none of them was the obvious reading — \"the thing being checked is broken\" — the whole story. Each…"
   },
   {
+    "slug": "four-oras-backports-and-the-v2-difference-a-reviewer-caught",
+    "title": "Four ORAS backports, and the v2 difference a reviewer caught",
+    "date": "2026-12-28",
+    "summary": "Four oras-go fixes from main were backported to v2, and a review comment caught a v2 difference that main's tests could not see."
+  },
+  {
     "slug": "seven-bugs-in-oras-go-and-the-boundaries-they-crossed",
     "title": "Seven bugs in oras-go, and the boundaries they crossed",
     "date": "2026-12-28",
