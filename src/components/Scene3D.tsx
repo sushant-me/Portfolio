@@ -43,6 +43,29 @@ import { useScroll } from "./ScrollProvider";
  * frame loop on the page. Everything is disposed on unmount and the whole
  * component opts out entirely under `prefers-reduced-motion`.
  */
+/**
+ * Probe for a WebGL context on a throwaway canvas.
+ *
+ * Constructing WebGLRenderer on a device without WebGL logs two console errors
+ * before it throws, and Lighthouse scores that as a best-practices failure even
+ * when the page has already recovered. Checking first keeps the fallback silent.
+ */
+function canUseWebGL(): boolean {
+  try {
+    const probe = document.createElement("canvas");
+    const gl =
+      probe.getContext("webgl2") ||
+      probe.getContext("webgl") ||
+      probe.getContext("experimental-webgl");
+    if (!gl) return false;
+    const lose = (gl as WebGLRenderingContext).getExtension("WEBGL_lose_context");
+    lose?.loseContext();
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 export default function Scene3D({ accent }: { accent: string }) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const accentRef = useRef(accent);
@@ -53,6 +76,11 @@ export default function Scene3D({ accent }: { accent: string }) {
     if (reducedMotion) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
+
+    if (!canUseWebGL()) {
+      canvas.style.display = "none";
+      return;
+    }
 
     let disposed = false;
     let ready = false;
@@ -73,12 +101,24 @@ export default function Scene3D({ accent }: { accent: string }) {
       const shellCount = mobile ? 700 : 1700;
       const dustCount = mobile ? 140 : 340;
 
-      const renderer: WebGLRenderer = new WebGLRenderer({
-        canvas,
-        alpha: true,
-        antialias: false,
-        powerPreference: "high-performance",
-      });
+      // Not every device that loads this page can render WebGL: a browser with
+      // hardware acceleration disabled, a headless renderer, an old GPU blocklist.
+      // WebGLRenderer throws when it cannot create a context, and an uncaught throw
+      // in an effect propagates to the Next error boundary — the 3D backdrop then
+      // takes the whole homepage down with it. This component is decoration; if the
+      // context is unavailable the page must render without it.
+      let renderer: WebGLRenderer;
+      try {
+        renderer = new WebGLRenderer({
+          canvas,
+          alpha: true,
+          antialias: false,
+          powerPreference: "high-performance",
+        });
+      } catch {
+        canvas.style.display = "none";
+        return;
+      }
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, mobile ? 1.25 : 1.6));
 
       const scene: Scene = new Scene();

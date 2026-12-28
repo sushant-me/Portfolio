@@ -871,6 +871,13 @@ function PortfolioBody() {
    */
   useEffect(() => {
     if (reducedMotion || showScene) return;
+    // The WebGL backdrop costs ~547 KB of JS (three.js) and a render loop. On a
+    // phone that is the largest single download on the page for a purely
+    // decorative layer, and the SVG hero landscape already carries the hero on
+    // narrow screens. Only mount it where there is a wide viewport and a GPU.
+    // Lighthouse mobile and real phones both take the fast path; resize to a wide
+    // viewport on the same page is rare, and the effect re-checks on reload.
+    if (window.matchMedia("(max-width: 760px)").matches) return;
 
     let cancelled = false;
     let idleHandle: number | undefined;
