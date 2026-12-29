@@ -45,7 +45,7 @@
     "slug": "ten-oras-pull-requests-in-one-day",
     "title": "Ten ORAS pull requests in one day, and the two still open",
     "date": "2026-12-28",
-    "summary": "On 28 December 2026, ten pull requests I wrote for the ORAS registry tooling merged: two in the CLI and eight in oras-go, including a v2 backport. Two more CLI changes are open and green. The…"
+    "summary": "On 28 December 2026, ten pull requests I wrote for the ORAS registry tooling merged: two in the CLI and eight in oras-go, including a v2 backport. Two more CLI changes were open and green at the time"
   },
   {
     "slug": "the-cursor-that-stayed-hidden-after-close",

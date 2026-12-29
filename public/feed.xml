@@ -60,7 +60,7 @@
       <link>https://sushantpoudel2028.com.np/writing/ten-oras-pull-requests-in-one-day</link>
       <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/ten-oras-pull-requests-in-one-day</guid>
       <pubDate>Mon, 28 Dec 2026 09:00:00 +0000</pubDate>
-      <description>On 28 December 2026, ten pull requests I wrote for the ORAS registry tooling merged: two in the CLI and eight in oras-go, including a v2 backport. Two more CLI changes are open and green. The…</description>
+      <description>On 28 December 2026, ten pull requests I wrote for the ORAS registry tooling merged: two in the CLI and eight in oras-go, including a v2 backport. Two more CLI changes were open and green at the time</description>
     </item>
     <item>
       <title>The cursor that stayed hidden after Close</title>

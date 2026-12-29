@@ -149,6 +149,6 @@ assumption into one line. The change was small — a printer view, a shared lock
 removing the format check — but it was not finished until every assertion that
 described the old stream had been found and split by which reader it serves.
 
-The PR is approved and awaiting merge; the issue was
+The PR is merged; the issue was
 [#2785](https://github.com/oras-project/oras/issues/2785), and the discussion of
 the broader CLI cleanup is [#2280](https://github.com/oras-project/oras/issues/2280).

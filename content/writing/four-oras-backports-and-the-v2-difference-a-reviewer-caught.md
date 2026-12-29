@@ -193,8 +193,8 @@ already replaced on `main` was enough to turn a tag update into a failed copy.
   missing, both error returns that are also uncovered on `main`. The initial
   Codecov report was 88.57% with four lines missing; the new tests and a shared
   `keepReferrer` helper closed that gap.
-- At the time of writing the account has 102 merged and 40 open pull requests;
+- At the time of writing the account has 104 merged and 39 open pull requests;
   all four backports (#2017, #2018, #2019 and #2020) are merged, and the open
-  ORAS PRs are the #2011 symlink-alias fix, the three ORAS CLI PRs (#2804, #2806 and the status-output PR #2818), oras-dotnet #492, which drops net8.0, and rust-oci-client #352, which adds a configurable DNS resolver. The live
+  ORAS PRs are the #2806 exit-code PR, the #2011 symlink-alias fix, oras-dotnet #492, which drops net8.0, and rust-oci-client #352 and #354, which add a configurable DNS resolver and the source pull scope for blob mounts; the metadata-model (#2804) and status-output (#2818) PRs have since merged. The live
   counts stay at
   [sushantpoudel2028.com.np](https://sushantpoudel2028.com.np).

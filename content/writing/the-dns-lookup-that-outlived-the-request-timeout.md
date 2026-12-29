@@ -173,21 +173,24 @@ yet.
 
 ## Status
 
-The pull request is open. At the time of writing the account has 102 merged
-and 40 open pull requests. Six ORAS PRs are open: the three ORAS CLI PRs
-(metadata models with golden JSON tests,
-[#2804](https://github.com/oras-project/oras/pull/2804); distinct exit codes
-with SIGTERM, [#2806](https://github.com/oras-project/oras/pull/2806); status
-output on stderr,
-[#2818](https://github.com/oras-project/oras/pull/2818)), the `oras-go`
+The pull request is open. At the time of writing the account has 104 merged
+and 39 open pull requests. Five ORAS PRs are open: distinct exit codes with
+SIGTERM
+([#2806](https://github.com/oras-project/oras/pull/2806)), the `oras-go`
 symlink-alias duplicate-name fix
 ([#2011](https://github.com/oras-project/oras-go/pull/2011)), dropping the
 `net8.0` target from `oras-dotnet`
-([#492](https://github.com/oras-project/oras-dotnet/pull/492)), and this one
-([#352](https://github.com/oras-project/rust-oci-client/pull/352)). The three
-CLI PRs are approved and green and wait for a second maintainer approval;
-`#2011` has one approval with an earlier changes-requested review still open;
-`#492` and `#352` wait for workflow approval.
+([#492](https://github.com/oras-project/oras-dotnet/pull/492)), and two
+`rust-oci-client` PRs, this one
+([#352](https://github.com/oras-project/rust-oci-client/pull/352)) and the
+source pull scope for blob mounts
+([#354](https://github.com/oras-project/rust-oci-client/pull/354)). The
+metadata models PR
+([#2804](https://github.com/oras-project/oras/pull/2804)) and the
+status-output PR
+([#2818](https://github.com/oras-project/oras/pull/2818)) have merged.
+`#2806` and `#2011` have review feedback addressed and await re-review;
+`#492`, `#352` and `#354` wait for workflow approval.
 
 If this PR is closed unmerged, or a later change removes the field, the
 statement above becomes wrong, and the reputation script that checks those

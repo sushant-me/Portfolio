@@ -285,11 +285,15 @@ export default function HirePage() {
           </li>
           <li>
             <a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3Asushant-me">
-              oras-project/oras and oras-go — fourteen merged and six open PRs under review
+              oras-project/oras and oras-go — sixteen merged and five open PRs under review
             </a>
             <span>
               The ORAS CLI progress-cursor fix
-              (<a href="https://github.com/oras-project/oras/pull/2796">#2796</a>), all seven
+              (<a href="https://github.com/oras-project/oras/pull/2796">#2796</a>), the
+              metadata model types with golden JSON tests
+              (<a href="https://github.com/oras-project/oras/pull/2804">#2804</a>), status and progress
+              output on stderr
+              (<a href="https://github.com/oras-project/oras/pull/2818">#2818</a>), all seven
               oras-go fixes
               (<a href="https://github.com/oras-project/oras-go/pulls?q=is%3Apr+author%3Asushant-me">#2001–#2007</a>),
               the v2 backports of the mount-fallback fix
@@ -307,13 +311,12 @@ export default function HirePage() {
               Docker Hub <code>Login</code> host normalization, a <code>Tags</code> callback
               deadlock, zero-length <code>FetchAt</code>, <code>Delete</code> past a missing
               dangling blob, and mount-fallback error origins — each with a regression test that
-              fails on unpatched code. Six ORAS PRs remain open: named metadata model
-              types with golden JSON tests for each JSON command (#2804), distinct exit
-              codes for usage errors and cancellation with SIGTERM handling (#2806), a
-              symlink-alias duplicate-name fix in oras-go (#2011), status and progress
-              output moved to stderr so stdout carries only metadata and content (#2818),
-              dropping the unsupported net8.0 target from oras-dotnet (#492), and adding a
-              configurable DNS resolver to the Rust client (#352).
+              fails on unpatched code. Five ORAS PRs remain open: distinct exit codes for usage
+              errors and cancellation with SIGTERM handling (#2806), a symlink-alias
+              duplicate-name fix in oras-go (#2011), dropping the unsupported net8.0
+              target from oras-dotnet (#492), adding a configurable DNS resolver to the
+              Rust client (#352), and requesting pull scope on the source repository when
+              mounting a blob in the Rust client (#354).
             </span>
           </li>
           <li>
