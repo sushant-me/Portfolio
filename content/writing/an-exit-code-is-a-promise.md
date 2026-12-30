@@ -140,6 +140,6 @@ mapping, or reached it wrapped as the wrong kind of error. The unit tests for
 `ExitCode` were green throughout; what found the gaps was running the real root
 command with the inputs that produce them.
 
-The PR has one maintainer approval. A later review found two regressions — required-flag completion in backup, restore and attach, and unknown help topics — which are fixed in `1f5f86b` and awaiting re-review. The related
+The PR has one maintainer approval. Two later review rounds found regressions — required-flag completion in backup, restore and attach, unknown help topics, and remaining flag conflicts that still exited 1 — which are fixed in the latest commits of the PR and awaiting re-review. The related
 status-stream change is described in
 [stdout is for data, stderr is for progress](stdout-is-for-data-stderr-is-for-progress.md).
