@@ -41,7 +41,7 @@ export const ALTERNATE_TYPES = {
  * Bump this when the homepage copy changes; it feeds the ProfilePage's
  * `dateModified` and the homepage's sitemap entry.
  */
-export const HOME_UPDATED = "2026-11-13";
+export const HOME_UPDATED = "2026-12-30";
 
 /**
  * When the downloadable CVs in `public/cv/` were last rendered. Same reasoning as
@@ -49,7 +49,7 @@ export const HOME_UPDATED = "2026-11-13";
  * does not touch them cannot claim a new CV. Feeds /cv's dateModified, the
  * DigitalDocument entries and its sitemap lastmod.
  */
-export const CV_UPDATED = "2026-11-13";
+export const CV_UPDATED = "2026-12-30";
 
 export const PERSON_ID = `${SITE}/#person`;
 export const WEBSITE_ID = `${SITE}/#website`;

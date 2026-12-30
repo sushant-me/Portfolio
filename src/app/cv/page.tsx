@@ -33,7 +33,7 @@ const CV_DATE = new Date(`${CV_UPDATED}T00:00:00Z`).toLocaleDateString("en-GB", 
   timeZone: "UTC",
 });
 const DESCRIPTION = metaDescription(
-  "Downloadable CVs and résumés for Sushant Poudel: general software/AI/security, AI-security focused, academic research. Three PDFs, updated 13 November 2026.",
+  "Downloadable CVs and résumés for Sushant Poudel: general software/AI/security, AI-security focused, academic research. Three PDFs, updated 30 December 2026.",
 );
 
 export const metadata: Metadata = {
