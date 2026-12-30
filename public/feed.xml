@@ -7,6 +7,13 @@
     <language>en</language>
     <atom:link href="https://sushantpoudel2028.com.np/feed.xml" rel="self" type="application/rss+xml"/>
     <item>
+      <title>The backslash that crashed HCL v1&#x27;s parser</title>
+      <link>https://sushantpoudel2028.com.np/writing/the-backslash-that-crashed-hcl-v1-parser</link>
+      <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/the-backslash-that-crashed-hcl-v1-parser</guid>
+      <pubDate>Wed, 30 Dec 2026 09:00:00 +0000</pubDate>
+      <description>On 27 December 2026, two issues landed on hashicorp/hcl reporting that hcl.Parse, hcl.Decode and hcl.Unmarshal panicked on malformed strings. The inputs were tiny: {&quot;\x, {&quot;\0, {&quot;a&quot;:&quot;\400&quot;},…</description>
+    </item>
+    <item>
       <title>The dot that turned a Vault route into a static file</title>
       <link>https://sushantpoudel2028.com.np/writing/the-dot-that-turned-a-vault-route-into-a-file</link>
       <guid isPermaLink="true">https://sushantpoudel2028.com.np/writing/the-dot-that-turned-a-vault-route-into-a-file</guid>

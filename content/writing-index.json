@@ -1,5 +1,11 @@
 [
   {
+    "slug": "the-backslash-that-crashed-hcl-v1-parser",
+    "title": "The backslash that crashed HCL v1's parser",
+    "date": "2026-12-30",
+    "summary": "On 27 December 2026, two issues landed on hashicorp/hcl reporting that hcl.Parse, hcl.Decode and hcl.Unmarshal panicked on malformed strings. The inputs were tiny: {\"\\x, {\"\\0, {\"a\":\"\\400\"},…"
+  },
+  {
     "slug": "the-dot-that-turned-a-vault-route-into-a-file",
     "title": "The dot that turned a Vault route into a static file",
     "date": "2026-12-30",
