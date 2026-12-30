@@ -320,6 +320,17 @@ export default function HirePage() {
             </span>
           </li>
           <li>
+            <a href="https://github.com/hashicorp/vault/pull/32268">
+              hashicorp/vault — one open PR under review (#32268)
+            </a>
+            <span>
+              Inject the CSP nonce meta tag on Vault UI routes whose paths contain dots, such
+              as KV secrets named <code>appsettings.json</code>, so the KV JSON editor keeps
+              its styles after a refresh. The handler checks the UI asset filesystem instead
+              of treating every dotted path as a static file.
+            </span>
+          </li>
+          <li>
             <a href="https://github.com/sushant-me/policygate/security/advisories/GHSA-qwvv-fcmm-r3j2">
               Four published security advisories
             </a>
