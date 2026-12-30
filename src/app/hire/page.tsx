@@ -320,14 +320,16 @@ export default function HirePage() {
             </span>
           </li>
           <li>
-            <a href="https://github.com/hashicorp/vault/pull/32268">
-              hashicorp/vault — one open PR under review (#32268)
+            <a href="https://github.com/hashicorp/vault/pulls?q=is%3Apr+author%3Asushant-me">
+              hashicorp/vault — two open PRs under review (#32268, #32269)
             </a>
             <span>
               Inject the CSP nonce meta tag on Vault UI routes whose paths contain dots, such
               as KV secrets named <code>appsettings.json</code>, so the KV JSON editor keeps
-              its styles after a refresh. The handler checks the UI asset filesystem instead
-              of treating every dotted path as a static file.
+              its styles after a refresh (the handler checks the UI asset filesystem instead
+              of treating every dotted path as a static file); and release the raft backend
+              lock while waiting for autopilot to stop, so a snapshot restore cannot deadlock
+              the active node.
             </span>
           </li>
           <li>

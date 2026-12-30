@@ -139,8 +139,10 @@ The pull request is open and has not been merged. It adds the handler change,
 the request-level tests above, and a `changelog/32268.txt` release note. The
 full `go test -tags=testonly ./http` package passes locally (`ok
 github.com/hashicorp/vault/http 84.445s`), as do `go vet` and the targeted UI
-tests. At the time of writing the account has 104 merged and 40 open pull
-requests; this Vault PR is one of the open ones.
+tests. At the time of writing the account has 104 merged and 41 open pull
+requests; both Vault PRs ([#32268](https://github.com/hashicorp/vault/pull/32268)
+and the raft-autopilot stop deadlock fix
+[#32269](https://github.com/hashicorp/vault/pull/32269)) are open.
 
 If this PR is closed unmerged, or a later change puts the path check back, the
 statement above becomes wrong and the post should be corrected. That is the
