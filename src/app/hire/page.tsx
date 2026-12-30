@@ -333,6 +333,18 @@ export default function HirePage() {
             </span>
           </li>
           <li>
+            <a href="https://github.com/hashicorp/hcl/pull/888">
+              hashicorp/hcl — one open PR under review (#888)
+            </a>
+            <span>
+              Return errors instead of panicking on malformed HCL v1 input: JSON scanner
+              EOF escapes, invalid octal and Unicode string escapes during decoding, and a
+              <code>key</code> tag panic after list filtering. Two of the panic classes
+              were first fuzz-reported in 2016–2017; all three now return errors with
+              regression tests.
+            </span>
+          </li>
+          <li>
             <a href="https://github.com/sushant-me/policygate/security/advisories/GHSA-qwvv-fcmm-r3j2">
               Four published security advisories
             </a>
