@@ -1,5 +1,11 @@
 [
   {
+    "slug": "the-dot-that-turned-a-vault-route-into-a-file",
+    "title": "The dot that turned a Vault route into a static file",
+    "date": "2026-12-30",
+    "summary": "Vault's web UI is a single-page application. Refreshing a route such as /ui/vault/secrets-engines/secret/kv/appsettings.json/details/edit returns index.html, and the page relies on a CSP nonce to let"
+  },
+  {
     "slug": "the-dns-lookup-that-outlived-the-request-timeout",
     "title": "The DNS lookup that outlived the request timeout",
     "date": "2026-12-29",
