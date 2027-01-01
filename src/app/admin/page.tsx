@@ -78,7 +78,7 @@ export default function AdminPage() {
         const res = await fetch("/api/admin/session", { credentials: "same-origin" });
         if (!res.ok) return;
         const data = await res.json();
-        if (cancelled) return;
+        if (cancelled || !data.authenticated) return;
         setAuthenticated(true);
         setSessionExpires(data.expires_at || "");
         await refresh();
