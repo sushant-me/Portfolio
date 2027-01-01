@@ -104,6 +104,7 @@
 # answer 401 without the token and carry no indexable content.
 /admin*
   X-Robots-Tag: noindex, nofollow
+  Cache-Control: no-store
 
 # Hashed build output. The hash is in the name, so this is safe to pin for a
 # year and never revalidate.

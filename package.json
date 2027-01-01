@@ -11,7 +11,8 @@
     "check:posts": "python3 scripts/check-posts.py",
     "postbuild": "sh scripts/postbuild.sh",
     "check:links": "python3 scripts/check-links.py",
-    "check:seo": "python3 scripts/check-seo.py"
+    "check:seo": "python3 scripts/check-seo.py",
+    "test:admin": "node scripts/test-admin-auth.mjs"
   },
   "dependencies": {
     "lenis": "^1.3.26",

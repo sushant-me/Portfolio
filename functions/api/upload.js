@@ -6,10 +6,12 @@
  * because the site's own content is a mix of exactly those.
  *
  * Auth is a shared token in the x-admin-token header, compared against the
- * ADMIN_TOKEN environment variable set on the Pages project. Without that
- * variable configured the endpoint refuses everything rather than defaulting
- * open.
+ * ADMIN_TOKEN environment variable set on the Pages project, or the short-lived
+ * HttpOnly session cookie issued by /api/admin/login. Without ADMIN_TOKEN
+ * configured the endpoint refuses everything rather than defaulting open.
  */
+
+import { isAdminRequest } from "../_lib/admin-auth.js";
 
 const PREFIX = "uploads/";
 const MAX_BYTES = 24 * 1024 * 1024; // KV values cap at 25 MiB
@@ -43,20 +45,10 @@ function safeName(name) {
 }
 
 export async function onRequestPost({ request, env }) {
-  const expected = env.ADMIN_TOKEN;
-  if (!expected) {
+  if (!env.ADMIN_TOKEN) {
     return json({ error: "ADMIN_TOKEN is not set on this project" }, 503);
   }
-  const provided = request.headers.get("x-admin-token") || "";
-  // Constant-time-ish compare: length check first, then XOR accumulate.
-  if (provided.length !== expected.length) {
-    return json({ error: "unauthorized" }, 401);
-  }
-  let diff = 0;
-  for (let i = 0; i < expected.length; i++) {
-    diff |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
-  }
-  if (diff !== 0) {
+  if (!(await isAdminRequest(request, env))) {
     return json({ error: "unauthorized" }, 401);
   }
 

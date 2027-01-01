@@ -565,7 +565,23 @@ Housekeeping:
 - [ ] `security.txt` `Expires` renewal is on the calendar (currently
       2027-05-01; renew before 2027-04-01 to stay above the 30-day gate).
 
-## 9. References
+## 9. Media admin authentication (2027-01-01)
+
+- The Pages origin now requires `X-ESG-Origin-Token` on every route; direct
+  `pages.dev` and old deployment URLs are denied, previews are disabled.
+- `/admin` exchanges `ADMIN_TOKEN` at `/api/admin/login` for a one-hour
+  `__Host-portfolio_admin` cookie with `HttpOnly`, `Secure` and
+  `SameSite=Strict`; the browser no longer stores the token in localStorage.
+- `/api/admin/session` checks the cookie and `/api/admin/logout` clears it.
+  `/api/list`, `/api/upload` and `/api/delete` accept either that cookie or the
+  `X-Admin-Token` header used by scripts.
+- Sessions are stateless HMACs signed with `ADMIN_TOKEN`, so rotating the token
+  invalidates them. Logout clears the browser cookie, but an already-copied
+  session token remains valid until its one-hour expiry.
+- Pages secrets are activated by a deployment; retry or redeploy after rotating
+  a secret, then verify the new value.
+
+## 10. References
 
 - RFC 9116 — `security.txt`: <https://www.rfc-editor.org/rfc/rfc9116>
 - RFC 7208 — SPF: <https://www.rfc-editor.org/rfc/rfc7208>

@@ -6,6 +6,8 @@
  * in sync).
  */
 
+import { isAdminRequest } from "../_lib/admin-auth.js";
+
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -17,16 +19,12 @@ const json = (body, status = 200) =>
   });
 
 export async function onRequestGet({ request, env }) {
-  const expected = env.ADMIN_TOKEN;
-  if (!expected) {
+  if (!env.ADMIN_TOKEN) {
     return json({ error: "ADMIN_TOKEN is not set on this project" }, 503);
   }
-  const provided = request.headers.get("x-admin-token") || "";
-  let diff = provided.length === expected.length ? 0 : 1;
-  for (let i = 0; i < Math.min(provided.length, expected.length); i++) {
-    diff |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
+  if (!(await isAdminRequest(request, env))) {
+    return json({ error: "unauthorized" }, 401);
   }
-  if (diff !== 0) return json({ error: "unauthorized" }, 401);
 
   const media = env.MEDIA;
   if (!media) {

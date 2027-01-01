@@ -4,6 +4,8 @@
  * Removes one uploaded file. Same token gate as the upload endpoint.
  */
 
+import { isAdminRequest } from "../_lib/admin-auth.js";
+
 const json = (body, status = 200) =>
   new Response(JSON.stringify(body), {
     status,
@@ -14,23 +16,13 @@ const json = (body, status = 200) =>
     },
   });
 
-function authorized(request, env) {
-  const expected = env.ADMIN_TOKEN;
-  if (!expected) return false;
-  const provided = request.headers.get("x-admin-token") || "";
-  if (provided.length !== expected.length) return false;
-  let diff = 0;
-  for (let i = 0; i < expected.length; i++) {
-    diff |= provided.charCodeAt(i) ^ expected.charCodeAt(i);
-  }
-  return diff === 0;
-}
-
 export async function onRequestPost({ request, env }) {
   if (!env.ADMIN_TOKEN) {
     return json({ error: "ADMIN_TOKEN is not set on this project" }, 503);
   }
-  if (!authorized(request, env)) return json({ error: "unauthorized" }, 401);
+  if (!(await isAdminRequest(request, env))) {
+    return json({ error: "unauthorized" }, 401);
+  }
 
   const media = env.MEDIA;
   if (!media) {

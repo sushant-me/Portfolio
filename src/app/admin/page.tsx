@@ -8,9 +8,8 @@ import "./admin.css";
  *
  * Uploads go to /api/upload (a Pages Function backed by the MEDIA KV
  * namespace) and come back as /api/file/<key> URLs that can be used anywhere on
- * the site. The token is kept in localStorage on this device only — it is
- * compared server-side against the ADMIN_TOKEN variable, so a wrong token gets
- * 401 rather than access.
+ * the site. The admin key is exchanged at /api/admin/login for a short-lived,
+ * HttpOnly, SameSite=Strict session cookie; it is not stored by this page.
  */
 
 type MediaFile = {
@@ -21,10 +20,6 @@ type MediaFile = {
   uploaded: string | null;
   url: string;
 };
-
-// The localStorage slot the admin token is kept in on this device. It is a
-// storage key, not a credential: the token itself is typed in and never shipped.
-const STORAGE_KEY = "portfolio-admin-token";
 
 function humanSize(bytes: number) {
   if (!bytes) return "0 B";
@@ -40,6 +35,8 @@ function extensionOf(name: string) {
 
 export default function AdminPage() {
   const [token, setToken] = useState("");
+  const [authenticated, setAuthenticated] = useState(false);
+  const [sessionExpires, setSessionExpires] = useState("");
   const [files, setFiles] = useState<MediaFile[]>([]);
   const [status, setStatus] = useState("");
   const [isError, setIsError] = useState(false);
@@ -48,61 +45,101 @@ export default function AdminPage() {
   const [query, setQuery] = useState("");
   const inputRef = useRef<HTMLInputElement | null>(null);
 
-  useEffect(() => {
-    try {
-      setToken(window.localStorage.getItem(STORAGE_KEY) || "");
-    } catch {
-      /* storage blocked: the field just starts empty */
-    }
-  }, []);
-
   const say = useCallback((message: string, error = false) => {
     setStatus(message);
     setIsError(error);
   }, []);
 
-  const refresh = useCallback(
-    async (withToken?: string) => {
-      const t = withToken ?? token;
-      try {
-        const res = await fetch("/api/list", {
-          headers: t ? { "x-admin-token": t } : undefined,
-        });
-        const data = await res.json();
-        if (!res.ok) {
-          say(data.error || `could not list (${res.status})`, true);
-          return;
-        }
-        setFiles(data.files || []);
-        say(`${data.count} file${data.count === 1 ? "" : "s"} stored`);
-      } catch {
-        say("could not reach the API — is this running on Cloudflare Pages?", true);
+  const refresh = useCallback(async () => {
+    try {
+      const res = await fetch("/api/list", { credentials: "same-origin" });
+      if (res.status === 401) {
+        setAuthenticated(false);
+        setSessionExpires("");
+        say("session expired — sign in again", true);
+        return;
       }
-    },
-    [token, say]
-  );
+      const data = await res.json();
+      if (!res.ok) {
+        say(data.error || `could not list (${res.status})`, true);
+        return;
+      }
+      setFiles(data.files || []);
+      say(`${data.count} file${data.count === 1 ? "" : "s"} stored`);
+    } catch {
+      say("could not reach the API — is this running on Cloudflare Pages?", true);
+    }
+  }, [say]);
 
   useEffect(() => {
-    refresh();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+    let cancelled = false;
+    (async () => {
+      try {
+        const res = await fetch("/api/admin/session", { credentials: "same-origin" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (cancelled) return;
+        setAuthenticated(true);
+        setSessionExpires(data.expires_at || "");
+        await refresh();
+      } catch {
+        /* stay signed out */
+      }
+    })();
+    return () => {
+      cancelled = true;
+    };
+  }, [refresh]);
 
-  const saveToken = useCallback(() => {
-    try {
-      window.localStorage.setItem(STORAGE_KEY, token);
-    } catch {
-      /* not fatal: uploads still work for this session */
+  const login = useCallback(async () => {
+    if (!token) {
+      say("enter your admin key first", true);
+      return;
     }
-    say("key saved on this device");
-    refresh(token);
+    try {
+      const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        credentials: "same-origin",
+        body: JSON.stringify({ token }),
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        say(data.error || `sign in failed (${res.status})`, true);
+        return;
+      }
+      setToken("");
+      setAuthenticated(true);
+      setSessionExpires(data.expires_at || "");
+      say("signed in — the session cookie is HttpOnly and expires in one hour");
+      await refresh();
+    } catch {
+      say("could not reach the API — is this running on Cloudflare Pages?", true);
+    }
   }, [token, say, refresh]);
+
+  const logout = useCallback(async () => {
+    try {
+      await fetch("/api/admin/logout", {
+        method: "POST",
+        credentials: "same-origin",
+      });
+    } catch {
+      /* the browser clears the cookie on the response when reachable */
+    }
+    setAuthenticated(false);
+    setSessionExpires("");
+    setFiles([]);
+    setToken("");
+    say("signed out");
+  }, [say]);
 
   const upload = useCallback(
     async (list: FileList | File[] | null) => {
       const chosen = list ? Array.from(list) : [];
       if (!chosen.length) return;
-      if (!token) {
-        say("enter your admin key first", true);
+      if (!authenticated) {
+        say("sign in first", true);
         return;
       }
       setBusy(true);
@@ -116,10 +153,16 @@ export default function AdminPage() {
         try {
           const res = await fetch("/api/upload", {
             method: "POST",
-            headers: { "x-admin-token": token },
+            credentials: "same-origin",
             body,
           });
           const data = await res.json();
+          if (res.status === 401) {
+            setAuthenticated(false);
+            setSessionExpires("");
+            failures.push(`${file.name}: session expired`);
+            break;
+          }
           if (res.ok) {
             created.push({
               key: data.key,
@@ -153,7 +196,7 @@ export default function AdminPage() {
         say(`uploaded ${created.length} file${created.length === 1 ? "" : "s"}`);
       }
     },
-    [token, say]
+    [authenticated, say]
   );
 
   const remove = useCallback(
@@ -162,10 +205,17 @@ export default function AdminPage() {
       try {
         const res = await fetch("/api/delete", {
           method: "POST",
-          headers: { "x-admin-token": token, "content-type": "application/json" },
+          headers: { "content-type": "application/json" },
+          credentials: "same-origin",
           body: JSON.stringify({ key: file.key }),
         });
         const data = await res.json();
+        if (res.status === 401) {
+          setAuthenticated(false);
+          setSessionExpires("");
+          say("session expired — sign in again", true);
+          return;
+        }
         if (!res.ok) {
           say(data.error || "delete failed", true);
           return;
@@ -179,7 +229,7 @@ export default function AdminPage() {
         say("delete failed", true);
       }
     },
-    [token, say]
+    [say]
   );
 
   const copy = useCallback(
@@ -219,23 +269,36 @@ export default function AdminPage() {
               value={token}
               placeholder="admin key"
               aria-label="admin key"
+              autoComplete="off"
               onChange={(e) => setToken(e.target.value)}
               onKeyDown={(e) => {
-                if (e.key === "Enter") saveToken();
+                if (e.key === "Enter") login();
               }}
             />
-            <button type="button" className="primary" onClick={saveToken}>
-              Save key
+            <button type="button" className="primary" onClick={login} disabled={busy}>
+              Sign in
             </button>
-            <button type="button" onClick={() => refresh()} disabled={busy}>
+            <button type="button" onClick={() => refresh()} disabled={busy || !authenticated}>
               Refresh
             </button>
+            {authenticated && (
+              <button type="button" onClick={logout} disabled={busy}>
+                Sign out
+              </button>
+            )}
           </div>
-          <p className="hint">
-            The key is the <b>ADMIN_TOKEN</b> value set on the Cloudflare Pages
-            project. It is stored in this browser only and checked on the server for
-            every upload and delete.
-          </p>
+          {authenticated ? (
+            <p className="hint">
+              Signed in. The session cookie is HttpOnly and SameSite=Strict; it expires
+              {sessionExpires ? ` at ${new Date(sessionExpires).toLocaleString()}` : " in one hour"}.
+            </p>
+          ) : (
+            <p className="hint">
+              Enter the <b>ADMIN_TOKEN</b> value set on the Cloudflare Pages project.
+              It is exchanged for a short-lived, HttpOnly session cookie; the key is not
+              stored in this browser.
+            </p>
+          )}
         </section>
 
         <section
